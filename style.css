@@ -1,16 +1,95 @@
-p {
-  animation-duration: 3s;
-  animation-name: slide-in;
-}
 
-@keyframes slide-in {
-  from {
-    translate: 150vw 0;
-    scale: 200% 1;
-  }
+        :root {
+            --cisco-blue: #049fd9;
+            --dark-bg: #1a1a1a;
+            --light-text: #f4f4f4;
+            --code-bg: #2d2d2d;
+            --accent: #00bceb;
+        }
 
-  to {
-    translate: 0 0;
-    scale: 100% 1;
-  }
-}
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--cisco-blue);
+        }
+
+        nav {
+            background: #333;
+            color: white;
+            padding: 0.5rem;
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--cisco-blue);
+            border-left: 5px solid var(--cisco-blue);
+            padding-left: 10px;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            color: #72f1b8;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .protocol-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .protocol-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .badge {
+            background: var(--cisco-blue);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--dark-bg);
+            color: white;
+            margin-top: 40px;
+        }
+  

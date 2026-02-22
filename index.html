@@ -1,46 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CiscoU.U Protocolos de seguridad | Guía de Configuración</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>hola mundo</h1>
-    <p>Hola a todos</p>
-    <ol>
-        <li>Elemento 1</li>
-        <li>Elemento 2</li>
-        <li>Elemento 3</li>
-    </ol>
-    <footer>
-        <p> dev latam </p>
-        <p>Derechos reservados &copy; 2025</p>  
-    </footer>   
 
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <h1>hola mundo</h1>
-    <p>Hola a todos</p>
-    <ol>
-        <li>Elemento 1</li>
-        <li>Elemento 2</li>
-        <li>Elemento 3</li>
-    </ol>
-    <footer>
-        <p> dev latam </p>
-        <p>Derechos reservados &copy; 2025</p>  
-    </footer>   
+<header>
+    <h1>Protocolos de Ciberseguridad CiscoU.U</h1>
+    <p>Guía de endurecimiento (Hardening) para Administradores de Red</p>
+</header>
+
+<nav>
+    <a href="#acceso">Acceso SSH</a>
+    <a href="#l2">Capa 2 (Switching)</a>
+    <a href="#acls">ACLs</a>
+</nav>
+
+<div class="container">
+    
+    <section id="acceso">
+        <h2>1. Acceso Seguro al Dispositivo</h2>
+        <p>El primer paso es deshabilitar protocolos inseguros como Telnet y asegurar que solo personal autorizado pueda gestionar el equipo.</p>
+        
+        <div class="code-block">
+            (config)# hostname R1-Secure<br>
+            (config)# ip domain-name mired.com<br>
+            (config)# crypto key generate rsa (elegir 2048)<br>
+            (config)# ip ssh version 2<br>
+            (config)# line vty 0 4<br>
+            (config-line)# transport input ssh
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="l2">
+        <h2>2. Seguridad de Capa 2 (Port Security)</h2>
+        <p>Evita ataques de suplantación de MAC y desbordamiento de tabla CAM.</p>
+        
+        
+
+        <div class="protocol-card">
+            <span class="badge">TOP</span>
+            <h3>Configuración de Direccion MAC</h3>
+            <p>Este comando permite que el switch "aprenda" dinámicamente la MAC y la guarde en la configuración activa.</p>
+            <div class="code-block">
+                (config-if)# switchport mode access<br>
+                (config-if)# switchport port-security<br>
+                (config-if)# switchport port-security mac-address sticky<br>
+                (config-if)# switchport port-security violation shutdown
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="acls">
+        <h2>3. Listas de Control de Acceso (ACLs)</h2>
+        <p>El filtrado de tráfico es vital para segmentar la red y prevenir accesos no deseados entre VLANs.</p>
+        <div class="code-block">
+            (config)# access-list 101 permit tcp 192.168.1.0 0.0.0.255 any eq 443<br>
+            (config)# access-list 101 deny ip any any<br>
+            (config)# interface GigabitEthernet0/1<br>
+            (config-if)# ip access-group 101 in
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 - Guía de Seguridad CiscoU.U | Creado para Aprendices de TI</p>
+</footer>
 
 </body>
 </html>
